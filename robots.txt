@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xiaoshen17.github.io/zhuanhuanji/sitemap.xml
