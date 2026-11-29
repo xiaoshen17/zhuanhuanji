@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费在线音频转换器 - MP4提取MP3，本地转换不上传 | HAM工具站</title>
+    <meta name="description" content="免费在线音频转换器，浏览器本地将MP4转MP3，提取视频音频，不上传文件，隐私安全，支持MP3、FLAC、WAV、AAC等格式">
+    <meta name="keywords" content="MP4转MP3,视频提取音频,在线音频转换,本地转码,音频转换器,ham工具">
+    <link rel="canonical" href="https://xiaoshen17.github.io/zhuanhuanji/">
+    <meta property="og:title" content="免费在线音频转换器 - MP4提取MP3，本地转换不上传 | HAM工具站">
+    <meta property="og:description" content="免费在线音频转换器，浏览器本地将MP4转MP3，提取视频音频，不上传文件，隐私安全">
+    <meta property="og:url" content="https://xiaoshen17.github.io/zhuanhuanji/">
+    <meta property="og:type" content="website">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', Roboto, 'Helvetica Neue', Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; background: #ffffff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 30px 20px; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 700; letter-spacing: -0.5px; }
+        .header p { opacity: 0.95; font-size: 1rem; line-height: 1.6; }
+        /* 公告栏样式 */
+        .notice-bar {
+            background: #e8f0ff;
+            color: #2b5cb8;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            text-align: center;
+            border-bottom: 1px solid #d4e2ff;
+        }
+        .notice-bar a {
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .notice-bar a:hover {
+            text-decoration: underline;
+        }
+        .content { padding: 40px 30px; }
+        .section { margin-bottom: 35px; }
+        .section-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; color: #667eea; display: flex; align-items: center; gap: 10px; }
+        .file-input-wrapper { position: relative; width: 100%; }
+        .file-input-wrapper input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
+        .file-input-label { display: block; padding: 60px 30px; border: 3px dashed #667eea; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(135deg, #f8f9ff 0%, #f0f1ff 100%); }
+        .file-input-label:hover { border-color: #764ba2; background: linear-gradient(135deg, #f0f1ff 0%, #e8e9ff 100%); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2); }
+        .file-input-label.dragover { border-color: #764ba2; background: linear-gradient(135deg, #e8e9ff 0%, #dfe0ff 100%); transform: scale(1.02); box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); }
+        .file-icon { font-size: 4rem; margin-bottom: 15px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .file-text { font-size: 1.1rem; color: #667eea; font-weight: 600; margin-bottom: 8px; }
+        .file-subtext { font-size: 0.9rem; color: #888; line-height: 1.5; }
+        .selected-file { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 20px; border-radius: 10px; margin-top: 20px; display: none; border-left: 4px solid #4caf50; }
+        .selected-file.show { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .file-name { font-weight: 700; color: #2e7d32; font-size: 1rem; margin-bottom: 8px; word-break: break-word; }
+        .file-details { color: #555; font-size: 0.9rem; display: flex; gap: 20px; flex-wrap: wrap; }
+        .file-detail { display: flex; align-items: center; gap: 5px; }
+        .input-label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 0.95rem; color: #555; }
+        select { width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; background: white; cursor: pointer; transition: all 0.3s ease; font-family: inherit; }
+        select:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); }
+        select:hover { border-color: #667eea; }
+        .button { width: 100%; padding: 18px; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; }
+        .button-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
+        .button-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5); }
+        .button-primary:active:not(:disabled) { transform: translateY(-1px); }
+        .button-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .tip-text {
+            text-align: center;
+            margin-top:10px;
+            color:#777;
+            font-size:0.9rem;
+        }
+        .progress-section { margin-top: 25px; display: none; }
+        .progress-section.show { display: block; animation: slideDown 0.3s ease; }
+        .progress-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .progress-label { font-size: 0.95rem; color: #666; font-weight: 500; }
+        .progress-percent { font-size: 1rem; color: #667eea; font-weight: 700; }
+        .progress-bar-bg { width: 100%; height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 5px; transition: width 0.3s ease; width: 0%; position: relative; overflow: hidden; }
+        .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .console { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 0.85rem; max-height: 320px; overflow-y: auto; line-height: 1.7; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3); }
+        .console::-webkit-scrollbar { width: 10px; }
+        .console::-webkit-scrollbar-track { background: #2d2d2d; border-radius: 5px; }
+        .console::-webkit-scrollbar-thumb { background: #555; border-radius: 5px; }
+        .console::-webkit-scrollbar-thumb:hover { background: #666; }
+        .log-entry { margin-bottom: 6px; padding: 4px 0; }
+        .log-info { color: #4ec9b0; }
+        .log-success { color: #4ec9b0; font-weight: 700; }
+        .log-error { color: #f48771; font-weight: 700; }
+        .log-warning { color: #dcdcaa; font-weight: 600; }
+        .log-time { color: #858585; margin-right: 8px; }
+        .notifications { position: fixed; top: 20px; right: 20px; z-index: 9999; max-width: 380px; }
+        .notification { background: white; padding: 18px 22px; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-left: 5px solid #667eea; }
+        .notification.success { border-left-color: #4caf50; }
+        .notification.error { border-left-color: #f44336; }
+        .notification.warning { border-left-color: #ff9800; }
+        @keyframes slideInRight { from { transform: translateX(450px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOutRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(450px); opacity: 0; } }
+        .notification.hiding { animation: slideOutRight 0.3s ease; }
+        .notif-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+        .notif-content { flex: 1; }
+        .notif-title { font-weight: 700; margin-bottom: 4px; font-size: 1rem; color: #333; }
+        .notif-message { font-size: 0.9rem; color: #666; line-height: 1.5; }
+        .notif-close { cursor: pointer; font-size: 1.4rem; color: #999; flex-shrink: 0; line-height: 1; transition: color 0.2s; }
+        .notif-close:hover { color: #333; }
+        /* 弹窗遮罩层 */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding:20px;
+        }
+        .modal-mask.show {
+            display:flex;
+        }
+        .modal-box {
+            background:#fff;
+            border-radius:12px;
+            max-width: 480px;
+            width:100%;
+            padding:24px;
+            box-shadow:0 12px 40px rgba(0,0,0,0.25);
+        }
+        .modal-title {
+            font-size:1.2rem;
+            font-weight:700;
+            color:#667eea;
+            margin-bottom:16px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .modal-close {
+            cursor:pointer;
+            font-size:1.4rem;
+            color:#999;
+        }
+        .modal-close:hover {
+            color:#333;
+        }
+        .modal-content {
+            line-height:1.7;
+            color:#444;
+        }
+        .sponsor { text-align: center; padding: 30px 20px; background: #fafafa; border-top: 1px solid #e0e0e0; }
+        .sponsor-text { color: #666; font-size: 0.95rem; line-height: 1.8; margin-bottom: 15px; }
+        .sponsor-text strong { color: #667eea; }
+        .sponsor-qrcode { width: 160px; margin: 0 auto; display: none; }
+        .sponsor-qrcode img { width: 100%; border-radius: 10px; }
+        .footer { text-align: center; padding: 20px; color: #888; font-size: 0.85rem; border-top: 1px solid #eee; background: #f5f5f5; }
+        .footer a { color: #667eea; text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .footer a:hover { color: #764ba2; text-decoration: underline; }
+        @media (max-width: 768px) { body { padding: 10px; } .header { padding: 30px 20px 16px; } .header h1 { font-size: 1.8rem; } .content { padding: 25px 20px; } .file-input-label { padding: 40px 20px; } .notifications { max-width: calc(100% - 20px); right: 10px; left: 10px; } .file-details { flex-direction: column; gap: 8px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 本地音频转换器</h1>
+            <p>转换音频文件、从视频中提取音频 —— 全部在你的浏览器内完成<br>100% 隐私保护，安全可靠，无需上传任何文件！</p>
+        </div>
+        <!-- 公告栏 -->
+        <div class="notice-bar">
+            📢 公告：工具全程本地运算，文件不会上传服务器 | <a id="feedbackBtn">📮 反馈与建议</a>
+        </div>
+        <div class="content">
+            <div class="section">
+                <div class="section-title">📁 选择媒体文件</div>
+                <div class="file-input-wrapper">
+                    <input type="file" id="mediaFile" accept="audio/*,video/*">
+                    <label for="mediaFile" id="fileLabel" class="file-input-label">
+                        <div class="file-icon">🎵</div>
+                        <div class="file-text">点击选择，或将文件拖拽到此处</div>
+                        <div class="file-subtext">
+                            <strong>音频：</strong>MP3、WAV、FLAC、AAC、OGG、M4A、WMA、OPUS<br>
+                            <strong>视频：</strong>MP4、AVI、MKV、MOV、WebM、FLV、WMV、MPG
+                        </div>
+                    </label>
+                </div>
+                <div id="selectedFile" class="selected-file">
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-details">
+                        <div class="file-detail">📊 <span id="fileSize"></span></div>
+                        <div class="file-detail">📁 <span id="fileType"></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">⚙️ 输出设置</div>
+                <div style="margin-bottom: 20px;">
+                    <label class="input-label" for="outputFormat">音频格式</label>
+                    <select id="outputFormat">
+                        <option value="mp3">MP3 - MPEG 音频（兼容性最好）</option>
+                        <option value="aac">AAC - 高级音频编码（高品质）</option>
+                        <option value="ogg">OGG - Ogg Vorbis（开放格式）</option>
+                        <option value="wav">WAV - 波形音频（无损）</option>
+                        <option value="flac">FLAC - 无损音频压缩编码</option>
+                        <option value="m4a">M4A - MPEG-4 音频</option>
+                    </select>
+                </div>
+                <div id="bitrateGroup" style="display: none;">
+                    <label class="input-label" for="bitrate">音频码率（音质）</label>
+                    <select id="bitrate">
+                        <option value="">默认（推荐）</option>
+                    </select>
+                </div>
+            </div>
+            <div class="section">
+                <button id="convertBtn" class="button button-primary" disabled>
+                    <span>🔄 开始转换为音频</span>
+                </button>
+                <div class="tip-text">首次使用需要加载转换核心，可能稍慢，请耐心等待，不要刷新页面</div>
+                <div id="progressSection" class="progress-section">
+                    <div class="progress-info">
+                        <span class="progress-label" id="progressLabel">准备中...</span>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">📊 运行日志</div>
+                <div class="console" id="console">
+                    <div class="log-entry log-info"><span class="log-time">[初始化]</span> 音频转换器已启动</div>
+                    <div class="log-entry log-info"><span class="log-time">[提示]</span> 可以转换音频、从视频中提取音频</div>
+                </div>
+            </div>
+        </div>
+        <div class="sponsor">
+            <div class="sponsor-text">
+                如果觉得这个工具好用，欢迎小额赞助 📻<br>
+                赞助将用来继续开发 <strong>HAM 无线电相关工具</strong>
+            </div>
+            <!-- 等二维码图片上传后，取消下面注释并把图片名改成你的二维码文件名 -->
+            <!--
+            <div class="sponsor-qrcode">
+                <img src="zanzhu.png" alt="赞助二维码">
+            </div>
+            -->
+        </div>
+        <div class="footer">
+            基于开源项目 <a href="https://github.com/xsukax/xsukax-Audio-Converter" target="_blank">xsukax-Audio-Converter</a> 修改 | 由 FFmpeg.wasm 驱动
+        </div>
+    </div>
+    <!-- 反馈弹窗 -->
+    <div class="modal-mask" id="feedbackModal">
+        <div class="modal-box">
+            <div class="modal-title">
+                📮 反馈与建议
+                <span class="modal-close" id="closeModal">×</span>
+            </div>
+            <div class="modal-content">
+                <p>如果你遇到bug、有功能想法，欢迎发邮件联系我！</p>
+                <p style="margin:8px 0; font-weight:bold;">邮箱：3657108690@qq.com或zhouchenshen17</p>
+                <p>邮件标题可以写：音频转换器反馈</p>
+                <p style="margin-top:10px; color:#777; font-size:0.9rem;">有空我会尽快查看回复，感谢你的支持！</p>
+            </div>
+        </div>
+    </div>
+    <div class="notifications" id="notifications"></div>
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+    <script>
+        // 应用状态
+        const state = {
+            isConverting: false,
+            selectedFile: null
+        };
+        // DOM 元素
+        const dom = {
+            fileInput: document.getElementById('mediaFile'),
+            fileLabel: document.getElementById('fileLabel'),
+            selectedFile: document.getElementById('selectedFile'),
+            fileName: document.getElementById('fileName'),
+            fileSize: document.getElementById('fileSize'),
+            fileType: document.getElementById('fileType'),
+            outputFormat: document.getElementById('outputFormat'),
+            bitrateGroup: document.getElementById('bitrateGroup'),
+            bitrate: document.getElementById('bitrate'),
+            convertBtn: document.getElementById('convertBtn'),
+            progressSection: document.getElementById('progressSection'),
+            progressLabel: document.getElementById('progressLabel'),
+            progressPercent: document.getElementById('progressPercent'),
+            progressBar: document.getElementById('progressBar'),
+            console: document.getElementById('console'),
+            notifications: document.getElementById('notifications'),
+            feedbackBtn: document.getElementById('feedbackBtn'),
+            feedbackModal: document.getElementById('feedbackModal'),
+            closeModal: document.getElementById('closeModal')
+        };
+        // 弹窗控制
+        dom.feedbackBtn.onclick = () => {
+            dom.feedbackModal.classList.add('show');
+        }
+        dom.closeModal.onclick = () => {
+            dom.feedbackModal.classList.remove('show');
+        }
+        dom.feedbackModal.onclick = (e) => {
+            if(e.target === dom.feedbackModal) {
+                dom.feedbackModal.classList.remove('show');
+            }
+        }
+        // 工具函数
+        const utils = {
+            formatBytes: (bytes) => {
+                if (bytes === 0) return '0 字节';
+                const k = 1024;
+                const sizes = ['字节', 'KB', 'MB', 'GB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return `${(bytes / Math.pow(k, i)).toFixed(2)} ${sizes[i]}`;
+            },
+            getFileType: (file) => {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const audioExts = ['mp3', 'wav', 'flac', 'aac', 'ogg', 'm4a', 'opus', 'wma', 'ape', 'alac'];
+                const videoExts = ['mp4', 'avi', 'mkv', 'mov', 'webm', 'flv', 'wmv', 'mpg', 'mpeg', '3gp', 'm4v'];
+                
+                if (audioExts.includes(ext) || file.type.startsWith('audio/')) return 'audio';
+                if (videoExts.includes(ext) || file.type.startsWith('video/')) return 'video';
+                return 'unknown';
+            },
+            timestamp: () => {
+                const now = new Date();
+                return now.toLocaleTimeString('zh-CN', { hour12: false });
+            }
+        };
+        // 日志记录器
+        const logger = {
+            log: (message, type = 'info') => {
+                const entry = document.createElement('div');
+                entry.className = `log-entry log-${type}`;
+                entry.innerHTML = `<span class="log-time">[${utils.timestamp()}]</span> ${message}`;
+                dom.console.appendChild(entry);
+                dom.console.scrollTop = dom.console.scrollHeight;
+            },
+            info: (msg) => logger.log(msg, 'info'),
+            success: (msg) => logger.log(msg, 'success'),
+            error: (msg) => logger.log(msg, 'error'),
+            warning: (msg) => logger.log(msg, 'warning')
+        };
+        // 通知系统
+        const notify = {
+            show: (title, message, type = 'info') => {
+                const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+                
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <div class="notif-icon">${icons[type]}</div>
+                    <div class="notif-content">
+                        <div class="notif-title">${title}</div>
+                        <div class="notif-message">${message}</div>
+                    </div>
+                    <div class="notif-close">×</div>
+                `;
+                dom.notifications.appendChild(notification);
+                const close = notification.querySelector('.notif-close');
+                close.onclick = () => notify.remove(notification);
+                setTimeout(() => notify.remove(notification), 6000);
+            },
+            remove: (notification) => {
+                notification.classList.add('hiding');
+                setTimeout(() => notification.remove(), 300);
+            }
+        };
+        // 进度处理
+        const progress = {
+            update: (percent, label) => {
+                dom.progressBar.style.width = `${percent}%`;
+                dom.progressPercent.textContent = `${percent}%`;
+                if (label) dom.progressLabel.textContent = label;
+            },
+            show: () => dom.progressSection.classList.add('show'),
+            hide: () => dom.progressSection.classList.remove('show')
+        };
+        // 码率选项
+        const bitrateOptions = {
+            mp3: ['320k', '256k', '192k', '128k', '96k', '64k'],
+            aac: ['320k', '256k', '192k', '128k', '96k', '64k'],
+            ogg: ['320k', '256k', '192k', '128k', '96k', '64k'],
+            m4a: ['320k', '256k', '192k', '128k', '96k', '64k'],
+            wav: [],
+            flac: []
+        };
+        const updateBitrateOptions = () => {
+            const format = dom.outputFormat.value;
+            const options = bitrateOptions[format] || [];
+            if (options.length > 0) {
+                dom.bitrateGroup.style.display = 'block';
+                dom.bitrate.innerHTML = '<option value="">默认（推荐）</option>' +
+                    options.map(br => `<option value="${br}">${br}</option>`).join('');
+            } else {
+                dom.bitrateGroup.style.display = 'none';
+            }
+        };
+        // 文件处理
+        const handleFileSelect = (file) => {
+            if (!file) return;
+            const fileType = utils.getFileType(file);
+            
+            if (fileType === 'unknown') {
+                notify.show('文件无效', '请选择有效的音频或视频文件。', 'error');
+                return;
+            }
+            state.selectedFile = file;
+            
+            const icon = fileType === 'video' ? '🎬' : '🎵';
+            const typeLabel = fileType === 'video' ? '视频文件' : '音频文件';
+            
+            dom.fileName.textContent = `${icon} ${file.name}`;
+            dom.fileSize.textContent = utils.formatBytes(file.size);
+            dom.fileType.textContent = typeLabel;
+            dom.selectedFile.classList.add('show');
+            dom.convertBtn.disabled = false;
+            logger.info(`已选择${typeLabel}：${file.name}（${utils.formatBytes(file.size)}）`);
+            updateBitrateOptions();
+        };
+        // 音频转换【重点修改：每次转换新建独立FFmpeg实例】
+        const convertAudio = async () => {
+            if (!state.selectedFile || state.isConverting) return;
+            state.isConverting = true;
+            dom.convertBtn.disabled = true;
+            progress.show();
+            let ffmpeg = null;
+            try {
+                const { createFFmpeg, fetchFile } = FFmpeg;
+                logger.info('新建FFmpeg实例，开始加载核心...');
+                ffmpeg = createFFmpeg({
+                    log: true,
+                    corePath: 'https://unpkg.com/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js',
+                    mainName: 'main',
+                    progress: ({ ratio }) => {
+                        if (ratio >= 0 && ratio <= 1) {
+                            const percent = Math.round(ratio * 100);
+                            progress.update(percent, `转换中... ${percent}%`);
+                        }
+                    }
+                });
+                await ffmpeg.load();
+                const format = dom.outputFormat.value;
+                const bitrate = dom.bitrate.value;
+                const outputName = state.selectedFile.name.replace(/\.[^/.]+$/, '') + '.' + format;
+
+                logger.info(`开始转换为 ${format.toUpperCase()} 格式...`);
+                progress.update(0, '正在将文件载入内存...');
+                //写入文件
+                ffmpeg.FS('writeFile', state.selectedFile.name, await fetchFile(state.selectedFile));
+                logger.info('文件载入成功');
+                progress.update(10, '正在处理...');
+                // 构建 FFmpeg 命令
+                const args = ['-i', state.selectedFile.name, '-vn'];
+                if (bitrate) {
+                    args.push('-b:a', bitrate);
+                    logger.info(`使用码率：${bitrate}`);
+                }
+                args.push(outputName);
+                logger.info(`执行命令：ffmpeg ${args.join(' ')}`);
+                // 运行转换
+                await ffmpeg.run(...args);
+                progress.update(90, '正在读取输出文件...');
+                // 读取输出文件
+                const data = ffmpeg.FS('readFile', outputName);
+                progress.update(100, '完成！');
+                logger.success('转换成功！');
+                // 下载文件
+                const blob = new Blob([data.buffer], { 
+                    type: `audio/${format === 'mp3' ? 'mpeg' : format}` 
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = outputName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                logger.success(`已下载：${outputName}`);
+                notify.show('转换成功！', `${outputName} 已转换并开始下载。`, 'success');
+            } catch (error) {
+                logger.error(`转换失败：${error.message}`);
+                notify.show('转换失败', error.message, 'error');
+            } finally {
+                // 清理这个实例的文件，释放资源
+                if (ffmpeg) {
+                    try{
+                        ffmpeg.FS('unlink', state.selectedFile.name);
+                    }catch(e){}
+                    try{
+                        ffmpeg.FS('unlink', state.selectedFile.name.replace(/\.[^/.]+$/, '') + '.' + dom.outputFormat.value);
+                    }catch(e){}
+                }
+                state.isConverting = false;
+                dom.convertBtn.disabled = false;
+                setTimeout(() => progress.hide(), 2000);
+            }
+        };
+        // 事件监听
+        dom.fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+        dom.outputFormat.addEventListener('change', updateBitrateOptions);
+        dom.convertBtn.addEventListener('click', convertAudio);
+        // 拖拽上传
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(event => {
+            dom.fileLabel.addEventListener(event, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        });
+        ['dragenter', 'dragover'].forEach(event => {
+            dom.fileLabel.addEventListener(event, () => {
+                dom.fileLabel.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(event => {
+            dom.fileLabel.addEventListener(event, () => {
+                dom.fileLabel.classList.remove('dragover');
+            });
+        });
+        dom.fileLabel.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                dom.fileInput.files = files;
+                handleFileSelect(files[0]);
+            }
+        });
+    </script>
+</body>
+</html>
